@@ -26,13 +26,13 @@ export const Footer: React.FC<FooterProps> = () => {
               <span className="text-[10px] font-semibold tracking-[0.08em] uppercase text-[#7b542b]">Abeokuta · Nigeria</span>
             </div>
             <p className="text-[14px] leading-6 text-[#58423c] max-w-sm">
-              Dependable plumbing for homes and businesses. Based on Abiola Way, Abeokuta and serving Nigeria and abroad with clear quotations and calm workmanship.
+              Trusted plumbers for homes and workplaces. Based on Abiola Way, Abeokuta and serving Lagos, Ogun, and families building from abroad with honest prices and neat work.
             </p>
           </div>
 
           {/* Col 2: Navigation */}
           <div className="lg:col-span-2 flex flex-col gap-3">
-            <h3 className="text-[13px] font-semibold tracking-[0.04em] uppercase text-[#1d1b18]">Navigation</h3>
+            <h3 className="text-[13px] font-semibold tracking-[0.04em] uppercase text-[#1d1b18]">Pages</h3>
             <ul className="flex flex-col gap-2 text-[14px] text-[#58423c]">
               <li>
                 <Link to="/services" className="hover:text-[#1d1b18] transition-colors">
@@ -41,12 +41,12 @@ export const Footer: React.FC<FooterProps> = () => {
               </li>
               <li>
                 <Link to="/work" className="hover:text-[#1d1b18] transition-colors">
-                  Gallery
+                  Our Work
                 </Link>
               </li>
               <li>
                 <Link to="/about" className="hover:text-[#1d1b18] transition-colors">
-                  About
+                  About Us
                 </Link>
               </li>
               <li>
@@ -76,7 +76,7 @@ export const Footer: React.FC<FooterProps> = () => {
                   rel="noreferrer"
                   className="hover:text-[#1d1b18] transition-colors"
                 >
-                  WhatsApp message &amp; photos
+                  Send photos on WhatsApp
                 </a>
                 <a href="mailto:inquiries@oohjay.com" className="hover:text-[#1d1b18] transition-colors text-[13px]">
                   inquiries@oohjay.com
@@ -88,9 +88,9 @@ export const Footer: React.FC<FooterProps> = () => {
           {/* Col 4: OOH JAY Promise */}
           <div className="sm:col-span-2 lg:col-span-3 flex flex-col gap-3">
             <div className="mt-1 p-4 bg-[#fff8f3] rounded-xl border border-[#dfc0b7]/30 flex flex-col gap-1.5 shadow-sm">
-              <p className="text-[13px] font-semibold tracking-[0.02em] text-[#1d1b18]">Our workmanship standard</p>
+              <p className="text-[13px] font-semibold tracking-[0.02em] text-[#1d1b18]">Our promise on every visit</p>
               <p className="text-[13px] leading-5 text-[#58423c]">
-                Every fitting and pipe is checked under operating pressure and left clean before we leave the site.
+                Every pipe and fitting is checked under pump pressure and swept clean before we pack up.
               </p>
             </div>
           </div>
@@ -100,10 +100,10 @@ export const Footer: React.FC<FooterProps> = () => {
           <p className="text-[13px] text-[#8b716a]">© {new Date().getFullYear()} OOH JAY Plumbing Services Ltd. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <a href="tel:+2349031386928" className="text-[13px] text-[#8b716a] hover:text-[#1d1b18] transition-colors">
-              Direct line
+              Call us
             </a>
             <Link to="/pricing" className="text-[13px] text-[#8b716a] hover:text-[#1d1b18] transition-colors">
-              Workmanship
+              How we price
             </Link>
             <button onClick={scrollToTop} className="text-[13px] text-[#8b716a] hover:text-[#1d1b18] transition-colors cursor-pointer">
               Back to top ↑

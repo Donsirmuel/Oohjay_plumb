@@ -3,6 +3,7 @@ import { PROJECTS } from '../data/projects';
 import { TESTIMONIALS } from '../data/testimonials';
 import { Project } from '../types';
 import { ReadMore } from '../components/ReadMore';
+import { Sparkles, ShieldCheck, CheckCircle2, ArrowRight } from 'lucide-react';
 
 interface WorkPageProps {
   onSelectProject: (project: Project) => void;
@@ -26,88 +27,108 @@ interface GalleryMeta {
 const GALLERY_META: GalleryMeta[] = [
   {
     key: 'master-ensuite',
-    title: 'Master Ensuite Re-pipe & Mixer Upgrade',
+    title: 'Master Bathroom & Wet Room',
     description:
-      'Master bathroom ensuite — basin, shower and watertight finish as installed. New bathroom and refit work.',
+      'Replaced corroded old pipes behind the tiles, fitted a new shower mixer, and sloped the floor so water drains right away.',
     location: 'Abeokuta',
     year: '2024',
     category: 'bathrooms',
-    categoryLabel: 'Sanitary Architecture',
+    categoryLabel: 'Bathrooms & Showers',
     image: '/master-bathroom-ensuite.webp',
-    alt: 'Master bathroom ensuite in Abeokuta — basin, shower and watertight finish as installed',
+    alt: 'Master bathroom finished cleanly with basin and shower in Abeokuta',
     projectId: 'victoria-island-master-bath',
   },
   {
     key: 'vibration-free-pump',
-    title: 'Vibration-Free Water Pump Setup',
+    title: 'Quiet Pump & Water Filter Room',
     description:
-      'Pressure pump and filter array in plant room — silent install with brass valves and labelled shutoffs. New and existing pump servicing.',
+      'Stopped a loud booster pump from shaking the bedroom wall by setting it on rubber pads with neat, labelled shut-off taps.',
     location: 'Lagos',
     year: '2024',
     category: 'pumps',
-    categoryLabel: 'Pressure Engineering',
+    categoryLabel: 'Pumps & Water Tanks',
     image: '/pressure-pump-installs.webp',
-    alt: 'Pressure pump and filter array in plant room, silent install as fitted',
+    alt: 'Quiet water pump and filter setup with neat shut-off taps',
     projectId: 'mechanical-plant-room',
   },
   {
     key: 'kitchen-laundry-boost',
-    title: 'Kitchen & Laundry Water Pressure Boost',
+    title: 'Kitchen & Laundry Pipe Re-Route',
     description:
-      'Kitchen fitting with re-routed supply — washing machine and sink run without losing pressure. For new builds and lived-in homes.',
+      'Sorted out weak water flow so the kitchen sink and washing machine both run properly at the same time without touching good tiles.',
     location: 'Abeokuta',
     year: '2024',
     category: 'piping',
-    categoryLabel: 'Flow Balancing',
+    categoryLabel: 'Kitchen & Piping',
     image: '/kitchen1.webp',
-    alt: 'Kitchen fitting in Abeokuta — sink and tap as installed, water tested',
+    alt: 'Cleanly installed kitchen sink and tap tested under pressure',
     projectId: 'copper-manifold-installation',
   },
   {
     key: 'twin-tank-filter',
-    title: 'Twin Water Tank & Clean Filter Array',
-    description: 'Overhead water tank and filter set — clean, gravity-fed supply with serviceable valving. New and replacement installs.',
+    title: 'Twin Water Tanks & Clean Filters',
+    description:
+      'Fitted twin overhead water tanks with whole-house filters and easy shut-off valves so clean water reaches every tap steadily.',
     location: 'Ogun State',
     year: '2024',
     category: 'pumps',
-    categoryLabel: 'Water Filtration & Tanks',
+    categoryLabel: 'Clean Water & Tanks',
     image: '/overhead-water-tank.webp',
-    alt: 'Overhead water tank as installed — neat valving and overflow as fitted',
+    alt: 'Overhead water tank installed neatly with valves and overflow line',
     projectId: 'pressure-testing-valving',
   },
   {
     key: 'remote-new-build',
-    title: 'Remote New Build Complete Plumbing',
+    title: 'New House Piping for Family Abroad',
     description:
-      'New build plumbing — neat supply runs documented for remote client review.',
+      'Complete piping for a family building from abroad — tested under pump pressure with clear video walk-throughs before tiling started.',
     location: 'Nationwide',
     year: '2024',
     category: 'piping',
-    categoryLabel: 'Remote Client Oversight',
+    categoryLabel: 'Homes Built From Abroad',
     image: '/plumber-laying-pipes.webp',
-    alt: 'Plumber laying pipes for new supply manifold — neat runs before close-up',
+    alt: 'Plumber laying neat pipe runs before wall tiling',
     projectId: 'subterranean-drainage-build',
   },
   {
     key: 'commercial-riser',
-    title: 'Commercial Riser & Pressure Balancing',
-    description: 'Industrial overhead pipework in commercial plant — risers and pressure control laid for service access.',
+    title: 'Apartment Block Supply Lines',
+    description:
+      'Neat main supply lines and floor shut-off taps so every apartment gets steady water pressure and any unit can be serviced on its own.',
     location: 'Abuja Central',
     year: '2023',
     category: 'commercial',
-    categoryLabel: 'Multi-Unit Infrastructure',
+    categoryLabel: 'Apartments & Offices',
     image: '/industrial-plumbing.webp',
-    alt: 'Industrial overhead pipework in commercial plant as installed',
+    alt: 'Neat overhead apartment supply pipes with floor isolation taps',
     projectId: 'commercial-hydronic-risers',
   },
 ];
 
 const FILTERS: { key: GalleryCategory; label: string }[] = [
-  { key: 'all', label: 'All' },
+  { key: 'all', label: 'All jobs' },
   { key: 'bathrooms', label: 'Bathrooms & Showers' },
   { key: 'pumps', label: 'Pumps & Tanks' },
-  { key: 'piping', label: 'Piping & Pipe Replacement' },
-  { key: 'commercial', label: 'Commercial & Apartments' },
+  { key: 'piping', label: 'Pipes & New Builds' },
+  { key: 'commercial', label: 'Apartments & Offices' },
+];
+
+const CLEAN_HABITS = [
+  {
+    icon: Sparkles,
+    title: 'Shoe covers & drop cloths',
+    desc: 'We wear clean shoe covers indoors, spread heavy cloths over your tiles, and wipe every drop dry before packing up.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Careful around hidden wires',
+    desc: 'Before drilling for any frame, heater, or pipe clip, we check carefully for electrical cables and hidden pipes inside the wall.',
+  },
+  {
+    icon: CheckCircle2,
+    title: 'Tested before we leave',
+    desc: 'We run every tap, flush every toilet, and check every joint under pump pressure with you before calling the job finished.',
+  },
 ];
 
 export const WorkPage: React.FC<WorkPageProps> = ({ onSelectProject }) => {
@@ -120,7 +141,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onSelectProject }) => {
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (false) { // reduced-motion disabled
+    if (prefersReduced) {
       document.querySelectorAll<HTMLElement>('.reveal-entry').forEach((el) => el.classList.add('is-visible'));
       return;
     }
@@ -133,7 +154,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onSelectProject }) => {
           }
         });
       },
-      { threshold: 0.14, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
     );
     document.querySelectorAll<HTMLElement>('.reveal-entry').forEach((el) => observer.observe(el));
     return () => observer.disconnect();
@@ -141,35 +162,28 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onSelectProject }) => {
 
   return (
     <div className="bg-[#fff8f3]">
-      {/* Top Intro */}
+      {/* Classic Centered Intro */}
       <section className="w-full max-w-[1200px] mx-auto px-5 sm:px-6 md:px-12 pt-10 md:pt-14 pb-8 reveal-entry">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="max-w-[640px] flex flex-col gap-3">
-            <span className="text-[12px] font-semibold tracking-[0.08em] uppercase text-[#a43716]">Our Work</span>
-            <h1
-              className="font-['Fraunces',serif] text-[28px] md:text-[40px] leading-[1.1] tracking-[-0.03em] font-semibold text-[#1d1b18] text-balance"
-              style={{ fontFamily: "'Fraunces', serif" }}
-            >
-              Real photos of tidy pipes, calm bathrooms, and clean water.
-            </h1>
-            <p className="text-[16px] md:text-[18px] leading-7 text-[#58423c] mt-1 text-balance">
-              Photographs of Quality jobs taken after testing and cleaning up; new site builds and repairs on existing homes alike.
-            </p>
-          </div>
-          <div className="flex items-center gap-2 text-[14px] text-[#58423c] self-start md:self-auto">
-            <span className="w-2 h-2 rounded-full bg-[#a43716]" aria-hidden="true" />
-            <span className="font-semibold tracking-[0.04em] uppercase text-[#a43716] text-[12px]">Years active: 2014–present</span>
-          </div>
+        <div className="text-center max-w-2xl mx-auto flex flex-col gap-3">
+          <span className="text-[12px] font-semibold tracking-[0.08em] uppercase text-[#a43716]">
+            Our work · Since 2014
+          </span>
+          <h1
+            className="font-['Fraunces',serif] text-[34px] md:text-[48px] leading-[1.1] tracking-[-0.03em] font-semibold text-[#1d1b18]"
+            style={{ fontFamily: "'Fraunces', serif" }}
+          >
+            Real photos of neat pipes, clean bathrooms, and strong water.
+          </h1>
+          <p className="text-[16px] leading-7 text-[#58423c] mt-1">
+            Photos taken right after testing and sweeping up — across Abeokuta, Lagos, and homes built for families abroad.
+          </p>
         </div>
       </section>
 
-      {/* Sticky Filter Bar with scroll-snap and fade affordance */}
-      <section className="sticky top-20 z-30 w-full bg-[#fff8f3]/90 backdrop-blur-md py-3 shadow-sm overflow-hidden">
-        <div className="relative max-w-[1200px] mx-auto px-5 sm:px-6 md:px-12">
-          {/* fade edges to signal scrollability */}
-          <div aria-hidden="true" className="pointer-events-none absolute left-0 top-0 bottom-0 w-6 bg-gradient-to-r from-[#fff8f3] to-transparent z-10 hidden sm:block" />
-          <div aria-hidden="true" className="pointer-events-none absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-[#fff8f3] to-transparent z-10" />
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-px-5 sm:scroll-px-6 md:scroll-px-12 pb-1 -mb-1">
+      {/* Clean Filter Bar */}
+      <section className="sticky top-20 z-30 w-full bg-[#fff8f3]/95 backdrop-blur-md py-3.5 border-y border-[#dfc0b7]/25">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-6 md:px-12">
+          <div className="flex items-center justify-start md:justify-center gap-2 overflow-x-auto no-scrollbar pb-1 -mb-1">
             {FILTERS.map((f) => {
               const isActive = active === f.key;
               return (
@@ -177,10 +191,10 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onSelectProject }) => {
                   key={f.key}
                   onClick={() => setActive(f.key)}
                   aria-pressed={isActive}
-                  className={`whitespace-nowrap min-h-11 px-5 py-3 rounded-full text-[14px] font-semibold tracking-[0.02em] border transition-colors duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a43716] focus-visible:ring-offset-2 snap-start shrink-0 ${
+                  className={`whitespace-nowrap min-h-11 px-5 py-2.5 rounded-full text-[14px] font-semibold transition-colors duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a43716] shrink-0 ${
                     isActive
-                      ? 'bg-[#a43716] text-white border-[#a43716] shadow-sm'
-                      : 'bg-[#f3ede7] text-[#1d1b18] border-transparent hover:bg-[#ede7e2]'
+                      ? 'bg-[#a43716] text-white shadow-sm'
+                      : 'bg-[#f3ede7] text-[#1d1b18] hover:bg-[#ede7e2]'
                   }`}
                 >
                   {f.label}
@@ -191,345 +205,140 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onSelectProject }) => {
         </div>
       </section>
 
-      {/* Curated Editorial Grid — true masonry with featured, panorama, and varied heights */}
-      <section className="w-full max-w-[1200px] mx-auto px-5 sm:px-6 md:px-12 py-10 md:py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 auto-rows-auto">
-          {filtered.map((meta, idx) => {
+      {/* Classic Balanced 3-Column Job Cards */}
+      <section className="w-full max-w-[1200px] mx-auto px-5 sm:px-6 md:px-12 py-12 md:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          {filtered.map((meta) => {
             const project = PROJECTS.find((p) => p.id === meta.projectId) ?? PROJECTS[0];
-            const isPanorama = meta.key === 'twin-tank-filter';
-            const isFeatured = idx === 0 && active === 'all' && !isPanorama;
-
-            if (isPanorama) {
-              return (
-                <article
-                  key={meta.key}
-                  className="group relative flex flex-col justify-end overflow-hidden rounded-2xl lg:col-span-12 h-[320px] md:h-[420px] shadow-sm hover:shadow-md transition-all duration-300 border border-black/5"
-                >
-                  <img
-                    src={meta.image}
-                    alt={meta.alt}
-                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-out"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" aria-hidden="true" />
-                  <div className="absolute top-4 left-4 z-10">
-                    <span className="px-3 py-1.5 bg-white/90 backdrop-blur-sm rounded-full text-[12px] font-semibold tracking-[0.02em] text-[#1d1b18] shadow-sm">
-                      {meta.location} · {meta.year}
-                    </span>
-                  </div>
-                  <div className="relative z-10 p-6 md:p-8 flex flex-col gap-2 max-w-2xl">
-                    <span className="text-[11px] font-semibold tracking-[0.08em] uppercase text-white/80">
-                      {meta.categoryLabel} — Panorama
-                    </span>
-                    <h2 className="font-['Fraunces',serif] text-[22px] md:text-[26px] leading-7 font-semibold tracking-[-0.03em] text-white">
-                      {meta.title}
-                    </h2>
-                    <p className="text-[15px] leading-6 text-white/85 line-clamp-2">{meta.description}</p>
-                    <button
-                      onClick={() => onSelectProject(project)}
-                      className="mt-2 self-start inline-flex items-center gap-2 px-5 py-2.5 bg-white text-[#1d1b18] rounded-full text-[14px] font-semibold hover:bg-[#fff8f3] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/30"
-                      aria-label={`View project ${meta.title}`}
-                    >
-                      View project →
-                    </button>
-                  </div>
-                </article>
-              );
-            }
-
-            if (isFeatured) {
-              return (
-                <article
-                  key={meta.key}
-                  className="group flex flex-col bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-black/5 lg:col-span-12 lg:flex-row"
-                >
-                  <div className="relative w-full overflow-hidden bg-[#f3ede7] shrink-0 h-72 md:h-[420px] lg:w-[70%] lg:h-auto lg:min-h-[460px]">
-                    <img
-                      src={meta.image}
-                      alt={meta.alt}
-                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-out"
-                      loading="lazy"
-                    />
-                    <div className="absolute top-4 left-4">
-                      <span className="px-3 py-1.5 bg-white/90 backdrop-blur-sm rounded-full text-[12px] font-semibold tracking-[0.02em] text-[#1d1b18] shadow-sm">
-                        {meta.location} · {meta.year}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="p-7 flex flex-col flex-1 gap-4 lg:w-[30%] lg:justify-center lg:p-8 bg-white">
-                    <div className="flex flex-col gap-2">
-                      <span className="text-[12px] font-semibold tracking-[0.08em] uppercase text-[#7b542b]">
-                        {meta.categoryLabel}
-                      </span>
-                      <h2 className="font-['Fraunces',serif] font-semibold tracking-[-0.03em] text-[#1d1b18] group-hover:text-[#a43716] transition-colors text-[24px] md:text-[28px] leading-8">
-                        {meta.title}
-                      </h2>
-                      <ReadMore text={meta.description} clampLines={2} textSizeClass="text-[16px]" className="mt-1" />
-                    </div>
-
-                    <div className="flex flex-col gap-3 pt-4 border-t border-black/5">
-                      <div className="flex gap-3 items-start">
-                        <img
-                          src="/close-up-of-basin-install.webp"
-                          alt="Detail: basin mixer close-up as installed"
-                          className="w-20 h-20 rounded-xl object-cover shrink-0 border border-black/5"
-                          loading="lazy"
-                        />
-                        <div className="flex flex-col gap-1">
-                          <span className="text-[11px] font-semibold tracking-[0.08em] uppercase text-[#a43716]">Detail shot</span>
-                          <p className="text-[13px] leading-5 text-[#58423c]">Mixer & watertight surround — pressure-tested before handover.</p>
-                        </div>
-                      </div>
-                      <blockquote className="relative pl-4 border-l-2 border-[#a43716]/20">
-                        <p className="font-['Fraunces',serif] text-[14px] leading-6 italic text-[#1d1b18]">
-                          “They left the bathroom cleaner than they found it. Water pressure is perfect.”
-                        </p>
-                        <cite className="mt-1 block text-[11px] font-semibold tracking-[0.08em] uppercase text-[#58423c] not-italic">
-                          — Site client, Abeokuta
-                        </cite>
-                      </blockquote>
-                    </div>
-
-                    <button
-                      onClick={() => onSelectProject(project)}
-                      className="mt-2 -mx-7 -mb-7 px-7 py-4 bg-[#f9f2ed]/80 border-t border-black/5 flex items-center justify-between text-left hover:bg-[#f3ede7] transition-colors duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#a43716] lg:mx-0 lg:mb-0 lg:mt-auto lg:rounded-xl lg:border lg:px-5 lg:py-3"
-                      aria-label={`View project ${meta.title}`}
-                    >
-                      <span className="text-[15px] font-semibold text-[#a43716]">View project →</span>
-                    </button>
-                  </div>
-                </article>
-              );
-            }
-
-            let spanClass: string;
-            let imgHeight: string;
-            if (active === 'all') {
-              switch (meta.key) {
-                case 'vibration-free-pump':
-                  spanClass = 'lg:col-span-7';
-                  imgHeight = 'h-[280px] md:h-[360px]';
-                  break;
-                case 'kitchen-laundry-boost':
-                  spanClass = 'lg:col-span-5';
-                  imgHeight = 'h-64 md:h-[320px]';
-                  break;
-                case 'remote-new-build':
-                  spanClass = 'lg:col-span-5';
-                  imgHeight = 'h-64 md:h-[380px]';
-                  break;
-                case 'commercial-riser':
-                  spanClass = 'lg:col-span-7';
-                  imgHeight = 'h-60 md:h-[340px]';
-                  break;
-                default:
-                  spanClass = 'lg:col-span-6';
-                  imgHeight = 'h-64';
-                  break;
-              }
-            } else {
-              spanClass = 'lg:col-span-6';
-              imgHeight = idx % 2 === 0 ? 'h-64 md:h-[340px]' : 'h-64 md:h-[300px]';
-            }
-
             return (
               <article
                 key={meta.key}
-                className={`group flex flex-col bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-black/5 ${spanClass}`}
+                className="group flex flex-col bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-[#dfc0b7]/30"
               >
-                <div className={`relative w-full overflow-hidden bg-[#f3ede7] shrink-0 ${imgHeight}`}>
+                <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#f3ede7] shrink-0">
                   <img
                     src={meta.image}
                     alt={meta.alt}
                     className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-out"
                     loading="lazy"
                   />
-                  <div className="absolute top-4 left-4">
-                    <span className="px-3 py-1.5 bg-white/90 backdrop-blur-sm rounded-full text-[12px] font-semibold tracking-[0.02em] text-[#1d1b18] shadow-sm">
-                      {meta.location} · {meta.year}
-                    </span>
-                  </div>
                 </div>
 
-                <div className="p-7 flex flex-col flex-1 gap-3">
-                  <div className="flex flex-col gap-2">
-                    <span className="text-[12px] font-semibold tracking-[0.08em] uppercase text-[#7b542b]">{meta.categoryLabel}</span>
-                    <h2 className="font-['Fraunces',serif] font-semibold tracking-[-0.03em] text-[#1d1b18] group-hover:text-[#a43716] transition-colors text-[20px] leading-7">
-                      {meta.title}
-                    </h2>
-                    <ReadMore text={meta.description} clampLines={2} textSizeClass="text-[16px]" className="mt-1" />
-                  </div>
+                <div className="p-6 flex flex-col flex-1 gap-2.5">
+                  <span className="text-[12px] font-semibold tracking-[0.06em] uppercase text-[#7b542b]">
+                    {meta.categoryLabel} · {meta.location}
+                  </span>
+                  <h2 className="font-bold tracking-[-0.02em] text-[#1d1b18] group-hover:text-[#a43716] transition-colors text-[19px] leading-snug">
+                    {meta.title}
+                  </h2>
+                  <ReadMore text={meta.description} clampLines={3} textSizeClass="text-[15px]" className="flex-1" />
 
                   <button
                     onClick={() => onSelectProject(project)}
-                    className="mt-auto -mx-7 -mb-7 px-7 py-4 bg-[#f9f2ed]/80 border-t border-black/5 flex items-center justify-between text-left hover:bg-[#f3ede7] transition-colors duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#a43716]"
-                    aria-label={`View project ${meta.title}`}
+                    className="mt-4 pt-4 border-t border-[#dfc0b7]/25 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#a43716] hover:text-[#c54f2c] transition-colors cursor-pointer text-left"
+                    aria-label={`View job story for ${meta.title}`}
                   >
-                    <span className="text-[15px] font-semibold text-[#a43716]">View project →</span>
+                    <span>Read job story</span>
+                    <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
                   </button>
                 </div>
               </article>
             );
           })}
         </div>
-        {filtered.length === 0 && <p className="mt-8 text-sm text-[#58423c]">No projects in this category yet.</p>}
+        {filtered.length === 0 && <p className="mt-8 text-sm text-[#58423c] text-center">No jobs in this category yet.</p>}
       </section>
 
-      {/* Clean Site Guarantee */}
-      <section className="w-full bg-[#ede7e2] py-16 md:py-20 mt-8 reveal-entry">
+      {/* Clean Home Promise — Classic 3-Column Cards */}
+      <section className="w-full bg-[#f9f2ed] py-16 md:py-20 reveal-entry">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-6 md:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-5 flex flex-col gap-3">
-              <span className="text-[11px] font-semibold tracking-[0.08em] uppercase text-[#a43716]">Clean site policy</span>
-              <h2
-                className="font-['Fraunces',serif] text-[24px] md:text-[30px] leading-[1.2] tracking-[-0.03em] font-semibold text-[#1d1b18]"
-              >
-                We leave your home as clean as we found it
-              </h2>
-              <div className="flex flex-col gap-3 mt-1">
-                <div className="flex items-start gap-3">
-                  <span className="w-2 h-2 rounded-full bg-[#a43716] shrink-0 mt-2" aria-hidden="true" />
-                  <p className="text-[15px] leading-6 text-[#1d1b18]">
-                    <strong className="font-semibold">Protective overshoes:</strong> Clean shoe covers before walking past your front door.
-                  </p>
-                </div>
-                <div className="flex items-start gap-3">
-                  <span className="w-2 h-2 rounded-full bg-[#a43716] shrink-0 mt-2" aria-hidden="true" />
-                  <p className="text-[15px] leading-6 text-[#1d1b18]">
-                    <strong className="font-semibold">Floor protection:</strong> Drop cloths placed under every basin, valve, or pipe run while work is underway.
-                  </p>
-                </div>
-                <div className="flex items-start gap-3">
-                  <span className="w-2 h-2 rounded-full bg-[#a43716] shrink-0 mt-2" aria-hidden="true" />
-                  <p className="text-[15px] leading-6 text-[#1d1b18]">
-                    <strong className="font-semibold">Floors dried and swept:</strong> Every water droplet and pipe cut cleaned up before handover.
-                  </p>
-                </div>
-              </div>
-              <div className="mt-4">
-                <a
-                  href="tel:+2349031386928"
-                  className="inline-flex items-center px-6 py-3 bg-[#a43716] text-white rounded-full text-[14px] font-semibold hover:bg-[#c54f2c] transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a43716] focus-visible:ring-offset-2"
-                >
-                  Book a plumber
-                </a>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="bg-white p-6 rounded-2xl flex flex-col gap-2 shadow-sm border border-black/5">
-                <span className="text-[12px] font-bold tracking-[0.06em] uppercase text-[#3a4b40]">
-                  Inspection first
-                </span>
-                <h3 className="font-['Plus_Jakarta_Sans',sans-serif] text-[17px] font-bold tracking-[-0.04em] text-[#1d1b18]">Clean sign-off</h3>
-                <p className="text-[15px] leading-6 text-[#58423c]">
-                  We check the workspace with you before packing up. If any spot needs extra wiping, we handle it immediately.
-                </p>
-              </div>
-              <div className="bg-white p-6 rounded-2xl flex flex-col gap-2 shadow-sm border border-black/5">
-                <span className="text-[12px] font-bold tracking-[0.06em] uppercase text-[#623f18]">
-                  Wall protection
-                </span>
-                <h3 className="font-['Plus_Jakarta_Sans',sans-serif] text-[17px] font-bold tracking-[-0.04em] text-[#1d1b18]">No blind drilling</h3>
-                <p className="text-[15px] leading-6 text-[#58423c]">
-                  We check for buried conduit and electrical wiring before drilling anchor holes for pipes or cistern frames.
-                </p>
-              </div>
-              <div
-                className="bg-white p-6 rounded-2xl flex flex-col gap-2 shadow-sm border border-black/5 sm:col-span-2"
-              >
-                <div className="flex flex-col text-left">
-                  <span className="text-[12px] font-bold tracking-[0.06em] uppercase text-[#a43716]">
-                    Our guarantee
-                  </span>
-                  <h4 className="font-['Plus_Jakarta_Sans',sans-serif] text-[17px] font-bold tracking-[-0.04em] text-[#1d1b18] mt-1">Workmanship backing on every joint</h4>
-                  <p className="text-[15px] leading-6 text-[#58423c] mt-1">
-                    Every joint, weld, and valve is tested under working water pressure before we close up. If our work leaks or shifts, we return and fix it.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials — typographic, trade-appropriate */}
-      <section className="w-full max-w-[1200px] mx-auto px-5 sm:px-6 md:px-12 py-16 md:py-20 reveal-entry">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-          <div className="flex flex-col gap-1">
-            <span className="text-[12px] font-semibold tracking-[0.08em] uppercase text-[#a43716]">Client referrals</span>
-            <h2
-              className="font-['Fraunces',serif] text-[24px] md:text-[30px] leading-[1.1] tracking-[-0.03em] font-semibold text-[#1d1b18]"
-            >
-              What clients say about our work.
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="text-[12px] font-semibold tracking-[0.08em] uppercase text-[#a43716] block mb-2">
+              Tidy workmanship
+            </span>
+            <h2 className="font-['Fraunces',serif] text-[28px] md:text-[38px] leading-[1.12] tracking-[-0.03em] font-semibold text-[#1d1b18]">
+              We leave your home as clean as we found it
             </h2>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 lg:gap-10">
-          {TESTIMONIALS.map((t, idx) => {
-            const headshots = ['/plumber-working-in-kitchen.webp', '/plumber-laying-pipes.webp', '/plumber-in-kitchen.webp'];
-            const headshot = headshots[idx % headshots.length];
-            return (
-              <div key={t.id} className="flex flex-col gap-4">
-                <span className="font-['Fraunces',serif] text-[56px] leading-none text-[#a43716]/15 select-none" aria-hidden="true">
-                  “
-                </span>
-                <blockquote className="font-['Fraunces',serif] text-[18px] md:text-[19px] leading-8 text-[#1d1b18] -mt-6">
-                  “{t.quote}”
-                </blockquote>
-                <div className="flex items-center gap-3 pt-5 mt-1 border-t border-[#ede7e2]">
-                  <img
-                    src={headshot}
-                    alt=""
-                    className="w-10 h-10 rounded-full object-cover border border-black/5 shrink-0"
-                    loading="lazy"
-                  />
-                  <div className="flex flex-col">
-                    <span className="text-[12px] font-semibold tracking-[0.08em] uppercase text-[#1d1b18]">{t.author}</span>
-                    <span className="text-[13px] leading-5 text-[#58423c]">
-                      {t.role} · {t.organization}
-                    </span>
-                    <span className="text-[12px] leading-4 text-[#58423c]/70">{t.location}</span>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Dark CTA */}
-      <section className="w-full max-w-[1200px] mx-auto px-5 sm:px-6 md:px-12 py-6 mb-10 reveal-entry">
-        <div className="bg-[#516257] text-white rounded-[24px] p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden shadow-md">
-          <div className="flex flex-col gap-2 max-w-xl z-10">
-            <h2
-              className="font-['Fraunces',serif] text-[22px] md:text-[26px] leading-[1.15] font-semibold tracking-[-0.03em] text-white"
-            >
-              Have a pipe issue, wet patch, or new fitting to review?
-            </h2>
-            <p className="text-[15px] leading-6 text-white/90 mt-1">
-              Take 2 photos of the area on WhatsApp. Our lead plumber will reply with preliminary advice and transparent pricing.
+            <p className="text-[16px] leading-7 text-[#58423c] mt-3">
+              No muddy footprints, no broken tiles, and no pipes left untested.
             </p>
           </div>
-          <div className="flex flex-col sm:flex-row items-center gap-3 z-10 w-full md:w-auto">
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {CLEAN_HABITS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div key={item.title} className="bg-white rounded-2xl p-6 sm:p-7 border border-[#dfc0b7]/30 shadow-sm">
+                  <div className="w-11 h-11 rounded-full bg-[#f9f2ed] text-[#a43716] flex items-center justify-center mb-4">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-[18px] font-bold text-[#1d1b18] leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="text-[15px] leading-7 text-[#58423c] mt-2">
+                    {item.desc}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Client Words */}
+      <section className="w-full max-w-[1200px] mx-auto px-5 sm:px-6 md:px-12 py-16 md:py-20 reveal-entry">
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <span className="text-[12px] font-semibold tracking-[0.08em] uppercase text-[#a43716]">Kind words</span>
+          <h2 className="font-['Fraunces',serif] text-[28px] md:text-[36px] leading-[1.12] tracking-[-0.03em] font-semibold text-[#1d1b18] mt-1.5">
+            What families say after we finish
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+          {TESTIMONIALS.map((t) => (
+            <div key={t.id} className="bg-white rounded-2xl p-6 sm:p-7 border border-[#dfc0b7]/30 shadow-sm flex flex-col justify-between">
+              <blockquote className="text-[16px] leading-7 text-[#1d1b18]">
+                “{t.quote}”
+              </blockquote>
+              <div className="flex flex-col pt-4 mt-5 border-t border-[#dfc0b7]/25">
+                <span className="text-[14px] font-bold text-[#1d1b18]">{t.author}</span>
+                <span className="text-[13px] text-[#58423c] mt-0.5">
+                  {t.role} · {t.organization}
+                </span>
+                <span className="text-[12px] text-[#7b542b] mt-0.5">{t.location}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Bottom CTA */}
+      <section className="w-full max-w-[1200px] mx-auto px-5 sm:px-6 md:px-12 pb-16 reveal-entry">
+        <div className="bg-[#516257] text-white rounded-2xl p-7 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
+          <div className="flex flex-col gap-2 max-w-xl">
+            <h2 className="font-['Fraunces',serif] text-[24px] md:text-[28px] leading-[1.15] font-semibold text-white">
+              Have a leak, damp wall, or new bathroom to sort out?
+            </h2>
+            <p className="text-[15px] leading-6 text-white/90">
+              Send two quick photos on WhatsApp and one of our plumbers will reply with friendly advice and an honest price.
+            </p>
+          </div>
+          <div className="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto shrink-0">
             <a
               href="https://wa.me/2349031386928"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 bg-[#a43716] text-white rounded-full text-[14px] font-semibold hover:bg-[#c54f2c] transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#516257]"
+              className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 bg-[#a43716] text-white rounded-full text-[14px] font-semibold hover:bg-[#c54f2c] transition-colors shadow-sm"
             >
               Send photos on WhatsApp
             </a>
             <a
               href="tel:+2349031386928"
-              className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 bg-white/15 text-white hover:bg-white/25 rounded-full text-[14px] font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 bg-white/15 text-white hover:bg-white/25 rounded-full text-[14px] font-semibold transition-colors"
             >
               Call 0903 138 6928
             </a>
           </div>
-          <div className="absolute -right-10 sm:-right-16 -bottom-10 sm:-bottom-16 w-48 sm:w-72 h-48 sm:h-72 max-w-[50vw] rounded-full bg-[#a43716]/10 pointer-events-none blur-2xl" aria-hidden="true" />
         </div>
       </section>
     </div>

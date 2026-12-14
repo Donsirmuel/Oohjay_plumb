@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { ReadMore } from '../components/ReadMore';
+import { FileText, Sparkles, ShieldCheck, PhoneCall } from 'lucide-react';
 
 export interface AboutPageProps {}
 
@@ -8,6 +8,63 @@ const CRAFT_INSPECT = '/close-up-of-basin-install.webp';
 const PORTRAIT_OJ = '/plumber-working-in-kitchen.webp';
 const PORTRAIT_BABA = '/plumber-in-kitchen.webp';
 const PORTRAIT_CHIDIMA = '/plumbing-installation.webp';
+
+const COMMITMENTS = [
+  {
+    icon: FileText,
+    title: 'Clear prices before work starts',
+    desc: 'We show you a written breakdown listing workmanship and materials separately before we begin, so there are never any hidden extras.',
+    promise: 'Written quote upfront',
+  },
+  {
+    icon: Sparkles,
+    title: 'Respect for your floors and rooms',
+    desc: 'We treat your house like a home, not a building site. We wear shoe covers indoors, cover floors near our work, and wipe everything clean.',
+    promise: 'Tidy workspace promise',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Genuine, long-lasting fittings',
+    desc: 'Cheap taps and thin pipes split quickly once a booster pump kicks in. We buy real brass valves and strong rated pipes from trusted suppliers.',
+    promise: 'No imitation parts',
+  },
+  {
+    icon: PhoneCall,
+    title: 'We pick up after the job is done',
+    desc: 'Our relationship doesn’t end when the bill is paid. If you ever need an adjustment or have a question later, you speak straight to our team.',
+    promise: 'Workmanship we stand by',
+  },
+];
+
+const TEAM = [
+  {
+    img: PORTRAIT_OJ,
+    alt: 'Olumide working on kitchen pipework',
+    tag: 'Co-founder · Since 2014',
+    name: 'Olumide “OJ” Oladipo',
+    role: 'Master Plumber & Pipework Lead',
+    bio: 'Started OOH JAY in 2014 to bring honest, neat workmanship to Nigerian homes. Looks after water pumps, bathroom piping, and tricky leak repairs across Abeokuta and Lagos.',
+    cred: 'City & Guilds Certified',
+  },
+  {
+    img: PORTRAIT_BABA,
+    alt: 'Babatunde checking water supply lines',
+    tag: 'Leak tracing & pressure',
+    name: 'Babatunde Adeleke',
+    role: 'Leak Tracing & Pressure Specialist',
+    bio: 'Finds hidden leaks behind walls and under concrete floors using careful listening checks, saving homeowners from breaking down good tiles.',
+    cred: '10+ years on site',
+  },
+  {
+    img: PORTRAIT_CHIDIMA,
+    alt: 'Chidinma reviewing plumbing installation quality',
+    tag: 'Quality checks & updates',
+    name: 'Chidinma Eze',
+    role: 'Site Supervisor & Overseas Updates',
+    bio: 'Checks pipe slopes and pressure tests on every project, and sends clear dated video walk-throughs and store receipts to families living abroad.',
+    cred: 'Registered Engineer',
+  },
+];
 
 export const AboutPage: React.FC<AboutPageProps> = () => {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -30,7 +87,7 @@ export const AboutPage: React.FC<AboutPageProps> = () => {
             }
           });
         },
-        { threshold: 0.14, rootMargin: '0px 0px -40px 0px' }
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
       );
       els.forEach((el) => {
         if (!el.classList.contains('is-visible')) io.observe(el);
@@ -42,412 +99,225 @@ export const AboutPage: React.FC<AboutPageProps> = () => {
 
   return (
     <div ref={rootRef} className="w-full bg-[#fff8f3] text-[#1d1b18]">
-      {/* SECTION 1: EDITORIAL HERO STORY */}
+      {/* Hero Story */}
       <section id="about-hero" className="relative w-full overflow-hidden pb-12 md:pb-16 reveal-entry">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-6 md:px-12">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-12 -left-20 w-72 sm:w-96 h-72 sm:h-96 max-w-[80vw] bg-[#ffb5a0]/20 rounded-full blur-3xl"
-          />
-          <div className="flex flex-col gap-6 pt-8 md:pt-12 max-w-4xl">
-            <span className="inline-flex items-center gap-2 text-[11px] tracking-[0.08em] uppercase text-[#7b542b]">
-              <span className="w-6 h-px bg-[#dfc0b7]" aria-hidden="true"></span>Our background since 2014
+          <div className="flex flex-col gap-5 pt-8 md:pt-12 max-w-3xl">
+            <span className="text-[12px] font-semibold tracking-[0.08em] uppercase text-[#a43716]">
+              Our story · Since 2014
             </span>
             <h1
-              className="font-['Fraunces',serif] text-[38px] leading-[46px] md:text-[56px] md:leading-[64px] tracking-[-0.03em] font-semibold text-[#1d1b18] text-balance"
+              className="font-['Fraunces',serif] text-[36px] leading-[1.12] md:text-[54px] md:leading-[1.1] tracking-[-0.03em] font-semibold text-[#1d1b18]"
               style={{ fontFamily: "'Fraunces', serif" }}
             >
               Plumbers who treat your home like our own.
             </h1>
-            <p className="font-['Plus_Jakarta_Sans',sans-serif] text-[15px] leading-7 text-[#58423c] max-w-3xl">
-              Too many property owners know the familiar frustrations: late arrivals, pipes buried in concrete before anyone runs a pressure test, and unanswered phones when a joint begins to leak. We built OOH JAY to offer a steadier experience. Based on Abiola Way, Abeokuta with field teams across Lagos, we deliver methodical plumbing for new construction sites and everyday household repairs.
+            <p className="text-[16px] leading-7 text-[#58423c]">
+              Too many Nigerian homeowners know the stress: plumbers showing up hours late, pipes buried in concrete before anyone checks if they drip, and phones going unanswered a week later. We started OOH JAY on Abiola Way, Abeokuta to do things differently — showing up on time, testing every pipe properly, and speaking plainly.
             </p>
           </div>
 
-          {/* Hero Panoramic Feature Strip */}
-          <div className="mt-10 md:mt-12 grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
-            <div className="md:col-span-8 rounded-2xl overflow-hidden shadow-md h-[340px] sm:h-[420px] relative group bg-[#f3ede7]">
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+            <div className="md:col-span-8 rounded-2xl overflow-hidden shadow-md h-[320px] sm:h-[400px] bg-[#f3ede7]">
               <img
-                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                className="w-full h-full object-cover"
                 src={HERO_MANIFOLD}
-                alt="Plumber laying pipes for new supply manifold — neat runs before close-up, Abeokuta"
+                alt="Plumber neatly laying water pipes before wall tiling"
                 loading="eager"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#32302d]/80 via-[#32302d]/20 to-transparent flex items-end p-6">
-                <p
-                  className="font-['Plus_Jakarta_Sans',sans-serif] text-[15px] leading-6 font-semibold text-white max-w-lg"
-                >
-                  Neat copper and multilayer manifolds.
-                </p>
-              </div>
             </div>
-            <div className="md:col-span-4 flex flex-col gap-4">
-              <div className="p-6 bg-[#f3ede7] rounded-2xl shadow-sm flex flex-col gap-2">
-                <h3
-                  className="font-['Plus_Jakarta_Sans',sans-serif] text-[18px] leading-7 font-bold tracking-[-0.04em] text-[#1d1b18]"
-                >
-                  Trained hands only. No shortcuts.
+            <div className="md:col-span-4 flex flex-col gap-4 justify-between">
+              <div className="p-6 bg-[#f3ede7] rounded-2xl flex flex-col gap-2 flex-1 justify-center">
+                <h3 className="text-[18px] leading-snug font-bold text-[#1d1b18]">
+                  Trained hands only. No guesswork.
                 </h3>
-                <p className="font-['Plus_Jakarta_Sans',sans-serif] text-[15px] leading-6 text-[#58423c]">
-                  Every technician at OOH JAY has completed structured trade apprenticeship and carries verified qualifications. We never send unvetted casual labourers to your home.
+                <p className="text-[15px] leading-6 text-[#58423c]">
+                  Every plumber on our team is properly trained in our workshop before stepping onto a family&apos;s property. We never send random casual labourers to your door.
                 </p>
               </div>
-              <div className="p-6 bg-[#516257] text-white rounded-2xl shadow-md flex items-center justify-between">
-                <div>
-                  <p className="font-['Plus_Jakarta_Sans',sans-serif] text-[15px] font-semibold leading-7 text-white mt-1">
-                    Abeokuta, Lagos and across Nigeria
-                  </p>
-                  <p className="text-[13px] font-medium tracking-[0.04em] text-white/80 mt-1">
-                    Serving local families and property owners abroad.
-                  </p>
-                </div>
-                <div className="px-3 py-1.5 rounded-full bg-white/15 text-[#ffdbd1] text-[12px] font-bold tracking-[0.06em] uppercase shrink-0">
+              <div className="p-6 bg-[#516257] text-white rounded-2xl shadow-sm">
+                <span className="text-[11px] font-bold tracking-[0.08em] uppercase text-[#ffdbd1] block">
                   Est. 2014
-                </div>
+                </span>
+                <p className="text-[16px] font-semibold leading-snug text-white mt-1">
+                  Abeokuta, Lagos &amp; nationwide
+                </p>
+                <p className="text-[14px] text-white/85 mt-1">
+                  Trusted by families in Nigeria and homeowners living abroad.
+                </p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 2: EDITORIAL 2-COLUMN STORY */}
-      <section className="w-full py-12 md:py-20 bg-[#f9f2ed] reveal-entry">
+      {/* Two-Column Story */}
+      <section className="w-full py-14 md:py-20 bg-[#f9f2ed] reveal-entry">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-6 md:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-5 relative">
-              <div className="rounded-2xl overflow-hidden shadow-lg h-[480px] bg-[#f3ede7]">
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl overflow-hidden shadow-md aspect-[4/3] lg:aspect-[4/4.5] bg-[#f3ede7]">
                 <img
                   className="w-full h-full object-cover"
                   src={CRAFT_INSPECT}
-                  alt="Close-up of basin install — neat silicone and fittings as fitted, watertight finish"
+                  alt="Neatly fitted basin mixer and watertight finish"
                   loading="lazy"
                 />
               </div>
-              <div className="relative lg:-mt-20 lg:-mr-8 mx-3 sm:mx-4 p-6 bg-white rounded-2xl shadow-xl z-10 flex flex-col gap-2">
+              <div className="mt-5 p-6 bg-white rounded-2xl shadow-sm border border-[#dfc0b7]/25">
                 <span className="text-[11px] font-semibold tracking-[0.08em] uppercase text-[#a43716]">
-                  The OOH JAY standard
+                  How we build
                 </span>
-                <p
-                  className="font-['Plus_Jakarta_Sans',sans-serif] text-[16px] leading-7 font-semibold text-[#1d1b18]"
-                >
-                  “If a pipe will live behind tile for twenty years, we fit it with care: properly aligned, tested under working pressure, and documented before any tile is laid.”
+                <p className="text-[15px] leading-7 font-medium text-[#1d1b18] mt-1.5">
+                  “If a pipe is going behind tiles for the next twenty years, we take the time to line it up straight, test it under full pump pressure, and check every joint before a single block is covered.”
                 </p>
-                <span className="text-[14px] font-semibold text-[#58423c] mt-1">
-                  — Engr. Julius Adeleke, Master Plumbing Craftsman
+                <span className="text-[13px] font-semibold text-[#58423c] mt-2 block">
+                  — Engr. Julius Adeleke, Master Plumber
                 </span>
               </div>
             </div>
 
-            <div className="lg:col-span-7 flex flex-col gap-6 lg:pl-4">
-              <div className="flex flex-col gap-2">
-                <h2
-                  className="font-['Fraunces',serif] text-[28px] md:text-[36px] leading-[36px] md:leading-[44px] tracking-[-0.03em] font-semibold text-[#1d1b18]"
-                >
-                  Trained to modern standards, trusted by families at home and abroad.
-                </h2>
-              </div>
-              <div className="flex flex-col gap-4 font-['Plus_Jakarta_Sans',sans-serif] text-[15px] leading-6 text-[#58423c]">
-                <p>
-                  When we began in Abeokuta, much of the trade still relied on improvisation:
-                  tape wound the wrong direction, thin galvanised lines rusting through after two rainy
-                  seasons, and water pressure that vanishes the moment someone opens a second tap. We chose
-                  a different path. We work to strict plumbing codes, whether on a brand new build in Lekki or an existing bungalow in Abeokuta.
-                </p>
-                <div className="p-5 bg-white rounded-xl shadow-sm text-[#1d1b18] text-[15px] leading-6">
-                  <strong className="font-semibold block text-[#a43716] mb-1">
-                    Direct support for Nigerians in the UK, USA, and Canada
-                  </strong>
-                  Building or maintaining a home from abroad is stressful when updates are just blurry snapshots. We act as your reliable eyes and hands: timestamped video walk-throughs, itemised store receipts, and direct WhatsApp calls before and after every phase of work.
-                </div>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-                <div className="p-3 bg-white rounded-xl shadow-sm">
-                  <span className="text-[12px] font-bold tracking-[0.04em] uppercase text-[#1d1b18] block">
-                    Video walk-throughs
-                  </span>
-                  <span className="text-[12px] text-[#58423c] mt-0.5 block">Clear footage of hidden pipe runs</span>
-                </div>
-                <div className="p-3 bg-white rounded-xl shadow-sm">
-                  <span className="text-[12px] font-bold tracking-[0.04em] uppercase text-[#1d1b18] block">
-                    Store receipts
-                  </span>
-                  <span className="text-[12px] text-[#58423c] mt-0.5 block">Materials billed at actual cost</span>
-                </div>
-                <div className="p-3 bg-white rounded-xl shadow-sm">
-                  <span className="text-[12px] font-bold tracking-[0.04em] uppercase text-[#1d1b18] block">
-                    Pressure tested
-                  </span>
-                  <span className="text-[12px] text-[#58423c] mt-0.5 block">Checked under pump pressure</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: THE 4 STANDARDS */}
-      <section className="w-full py-12 md:py-20 bg-[#f9f2ed] reveal-entry">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-6 md:px-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-            <div className="max-w-xl flex flex-col gap-2">
-              <span className="text-[11px] font-semibold tracking-[0.08em] uppercase text-[#a43716]">
-                Our standards
-              </span>
-              <h2
-                className="font-['Fraunces',serif] text-[28px] md:text-[36px] leading-[36px] md:leading-[44px] tracking-[-0.03em] font-semibold text-[#1d1b18]"
-              >
-                Four commitments we keep on every job
+            <div className="lg:col-span-7 flex flex-col gap-5 lg:pl-4">
+              <h2 className="font-['Fraunces',serif] text-[28px] md:text-[38px] leading-[1.12] tracking-[-0.03em] font-semibold text-[#1d1b18]">
+                Built on honest craft, trusted at home and abroad.
               </h2>
-            </div>
-          </div>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8">
-            {/* 01 */}
-            <div className="lg:col-span-7 p-8 md:p-10 bg-[#32302d] rounded-2xl shadow-xl flex flex-col justify-between border border-white/10 relative overflow-hidden">
-              <div aria-hidden="true" className="absolute -right-12 -top-12 w-48 h-48 bg-[#a43716]/20 rounded-full blur-2xl pointer-events-none" />
-              <div className="relative z-10">
-                <div className="flex items-center justify-between mb-5">
-                  <span className="text-[13px] font-bold tracking-[0.06em] text-[#ffdbd1]">
-                    Standard 01
-                  </span>
-                  <span className="px-3 py-1 rounded-full bg-[#a43716] text-white text-[11px] font-semibold tracking-[0.06em] uppercase">Most requested</span>
-                </div>
-                <h3 className="font-['Plus_Jakarta_Sans',sans-serif] text-[22px] md:text-[24px] leading-7 font-bold tracking-[-0.04em] text-white mb-3">
-                  Clear prices before work begins
-                </h3>
-                <ReadMore
-                  text="You receive an itemised written quotation before our technicians start. Labour and materials are listed separately so there are no surprise charges or inflated replacement costs."
-                  clampLines={2}
-                  variant="dark"
-                />
-              </div>
-              <div className="relative z-10 mt-8 bg-white/10 backdrop-blur-sm p-3.5 rounded-xl border border-white/10">
-                <span className="text-[13px] font-semibold tracking-[0.04em] uppercase text-white">
-                  Written quotes and material schedules provided
-                </span>
-              </div>
-            </div>
-
-            {/* 02 */}
-            <div className="lg:col-span-5 p-7 md:p-8 bg-white rounded-2xl shadow-sm flex flex-col justify-between border border-black/5">
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-[13px] font-bold tracking-[0.06em] text-[#516257]">
-                    Standard 02
-                  </span>
-                </div>
-                <h3 className="font-['Plus_Jakarta_Sans',sans-serif] text-[18px] leading-7 font-bold tracking-[-0.04em] text-[#1d1b18] mb-2">
-                  Tidy workspaces and protected floors
-                </h3>
-                <ReadMore
-                  text="Your home is treated as a clean living space. We protect tile and sanitary ware during work, contain dust where feasible, and thoroughly wipe down the floor before leaving."
-                  clampLines={2}
-                />
-              </div>
-              <div className="mt-6 bg-[#f9f2ed] p-3 rounded-xl">
-                <span className="text-[12px] font-semibold tracking-[0.04em] uppercase text-[#1d1b18]">
-                  Clean site promise on every call
-                </span>
-              </div>
-            </div>
-
-            {/* 03 */}
-            <div className="lg:col-span-5 p-7 md:p-8 bg-[#ede7e2] rounded-2xl shadow-sm flex flex-col justify-between border border-[#dfc0b7]/20">
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-[13px] font-bold tracking-[0.06em] text-[#7b542b]">
-                    Standard 03
-                  </span>
-                </div>
-                <h3 className="font-['Plus_Jakarta_Sans',sans-serif] text-[18px] leading-7 font-bold tracking-[-0.04em] text-[#1d1b18] mb-2">
-                  Genuine, pressure-rated fittings
-                </h3>
-                <ReadMore
-                  text="We do not install counterfeit valves or thin PVC that splits under booster pressure. We source heavy-duty, rated pipework and fittings from accredited distributors."
-                  clampLines={2}
-                />
-              </div>
-              <div className="mt-6 bg-white p-3 rounded-xl shadow-sm">
-                <span className="text-[12px] font-semibold tracking-[0.04em] uppercase text-[#1d1b18]">
-                  Zero counterfeit material policy
-                </span>
-              </div>
-            </div>
-
-            {/* 04 */}
-            <div className="lg:col-span-7 p-7 md:p-8 bg-white rounded-2xl shadow-sm flex flex-col justify-between border border-black/5">
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-[13px] font-bold tracking-[0.06em] text-[#a43716]">
-                    Standard 04
-                  </span>
-                  <span className="text-[11px] font-semibold tracking-[0.06em] uppercase text-[#7b542b] bg-[#f3ede7] px-2.5 py-1 rounded-full">After-job care</span>
-                </div>
-                <h3 className="font-['Plus_Jakarta_Sans',sans-serif] text-[18px] md:text-[20px] leading-7 font-bold tracking-[-0.04em] text-[#1d1b18] mb-2">
-                  Responsive support after the job
-                </h3>
-                <ReadMore
-                  text="Good communication should not stop once the bill is settled. If you have any question or need a quick adjustment on work we carried out, you reach the same team directly."
-                  clampLines={2}
-                />
-              </div>
-              <div className="mt-6 bg-[#f9f2ed] p-3 rounded-xl">
-                <span className="text-[12px] font-semibold tracking-[0.04em] uppercase text-[#1d1b18]">
-                  Workmanship backed on every project
-                </span>
+              <p className="text-[16px] leading-7 text-[#58423c]">
+                When we started in Abeokuta, most local plumbing relied on quick patches — thin pipes that rusted in two rainy seasons and upstairs showers that dropped to a trickle whenever someone opened the kitchen tap. We chose to do the unseen work properly, whether on a new house in Lekki or a family home in Abeokuta.
+              </p>
+              <div className="p-6 bg-white rounded-2xl border border-[#dfc0b7]/25 text-[15px] leading-7 text-[#58423c]">
+                <strong className="font-bold block text-[#a43716] mb-1.5 text-[16px]">
+                  Honest eyes on your building if you live abroad
+                </strong>
+                Managing a house build or repair from the UK, US, or Canada is hard when all you get are blurry snapshots. We send clear, dated video walk-throughs, original shop receipts, and call you on WhatsApp before and after every stage.
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 5: MASTER PLUMBERS & TEAM */}
-      <section className="w-full py-12 md:py-20 bg-[#fff8f3] reveal-entry">
+      {/* Classic 2x2 Commitments (Zero 01-04 numbers) */}
+      <section className="w-full py-16 md:py-24 bg-[#fff8f3] reveal-entry">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-6 md:px-12">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-[11px] font-semibold tracking-[0.08em] uppercase text-[#7b542b]">
-              Our team
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="text-[12px] font-semibold tracking-[0.08em] uppercase text-[#a43716] block mb-2">
+              Our word
             </span>
-            <h2
-              className="font-['Fraunces',serif] text-[28px] md:text-[36px] leading-[36px] md:leading-[44px] tracking-[-0.03em] font-semibold text-[#1d1b18] mt-1"
-            >
-              Qualified technicians on every job
+            <h2 className="font-['Fraunces',serif] text-[30px] md:text-[40px] leading-[1.1] tracking-[-0.03em] font-semibold text-[#1d1b18]">
+              Four promises we keep on every home
             </h2>
-            <p className="font-['Plus_Jakarta_Sans',sans-serif] text-[15px] leading-6 text-[#58423c] mt-2">
-              The plumbers who arrive at your property carry formal training and practical on-site experience.
+            <p className="text-[16px] leading-7 text-[#58423c] mt-3">
+              How we quote fairly, keep your rooms clean, use proper materials, and answer your call long after we leave.
             </p>
           </div>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 items-stretch">
-            <div className="lg:col-span-6 bg-[#f3ede7] rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col border border-[#dfc0b7]/20">
-              <div className="h-[380px] lg:h-[520px] w-full overflow-hidden relative bg-[#ede7e2]">
-                <img
-                  className="w-full h-full object-cover"
-                  src={PORTRAIT_OJ}
-                  alt="Plumber at work in kitchen — pipe installation for quality review"
-                  loading="lazy"
-                />
-                <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-full text-[#a43716] text-[11px] font-semibold tracking-[0.05em] uppercase shadow-sm">
-                  Co-founder · In trade since 2014
-                </div>
-                <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#1d1b18]/70 via-[#1d1b18]/20 to-transparent p-6 pt-12">
-                  <p className="text-white text-[13px] font-semibold tracking-[0.04em] uppercase opacity-90">Abeokuta · Lagos · Nationwide</p>
-                </div>
-              </div>
-              <div className="p-7 flex-1 flex flex-col justify-between">
-                <div>
-                  <h3 className="font-['Plus_Jakarta_Sans',sans-serif] text-[22px] leading-7 font-bold tracking-[-0.04em] text-[#1d1b18]">
-                    Olumide “OJ” Oladipo
-                  </h3>
-                  <p className="text-[11px] font-semibold tracking-[0.08em] uppercase text-[#7b542b] mt-1">
-                    Master Plumber &amp; Pipework Lead
-                  </p>
-                  <p className="font-['Plus_Jakarta_Sans',sans-serif] text-[15px] leading-7 text-[#58423c] mt-3">
-                    Trained in hydraulic pipefitting before co-founding OOH JAY in 2014. Oversees acoustic leak detection, booster pump installations, and sanitary pipe layout for modern residential properties.
-                  </p>
-                </div>
-                <div className="mt-5 pt-4 border-t border-[#dfc0b7]/20">
-                  <span className="text-[11px] font-semibold tracking-[0.04em] uppercase text-[#1d1b18]">
-                    City &amp; Guilds Mechanical Certified
-                  </span>
-                </div>
-              </div>
-            </div>
 
-            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-6 md:gap-8 content-start">
-              <div className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col border border-[#dfc0b7]/15">
-                <div className="h-56 w-full overflow-hidden relative bg-[#ede7e2]">
-                  <img
-                    className="w-full h-full object-cover"
-                    src={PORTRAIT_BABA}
-                    alt="Plumber checking pipework connections"
-                    loading="lazy"
-                  />
-                  <div className="absolute top-3 right-3 bg-[#f3ede7]/95 backdrop-blur-sm px-2.5 py-1 rounded-full text-[#516257] text-[11px] font-semibold tracking-[0.04em] uppercase shadow-sm">
-                    Leak detection
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+            {COMMITMENTS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="bg-white rounded-2xl p-7 border border-[#dfc0b7]/30 shadow-sm flex items-start gap-5"
+                >
+                  <div className="w-11 h-11 rounded-full bg-[#f9f2ed] text-[#a43716] flex items-center justify-center shrink-0">
+                    <Icon className="w-5 h-5" />
                   </div>
-                </div>
-                <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="font-['Plus_Jakarta_Sans',sans-serif] text-[18px] leading-7 font-bold tracking-[-0.04em] text-[#1d1b18]">
-                      Babatunde Adeleke
-                    </h3>
-                    <p className="text-[11px] font-semibold tracking-[0.08em] uppercase text-[#7b542b] mt-0.5">
-                      Leak Detection &amp; Pressure Specialist
-                    </p>
-                    <p className="font-['Plus_Jakarta_Sans',sans-serif] text-[14px] leading-6 text-[#58423c] mt-3">
-                      Locates concealed underground and wall leaks using non-invasive acoustic equipment, preventing unnecessary tile and wall demolition.
-                    </p>
-                  </div>
-                  <div className="mt-4 pt-3 border-t border-[#dfc0b7]/15">
-                    <span className="text-[11px] font-semibold tracking-[0.04em] uppercase text-[#1d1b18]">
-                      Non-Destructive Testing Certified
+                    <span className="text-[11px] font-semibold tracking-[0.06em] uppercase text-[#7b542b]">
+                      {item.promise}
                     </span>
+                    <h3 className="text-[19px] leading-snug font-bold text-[#1d1b18] mt-1">
+                      {item.title}
+                    </h3>
+                    <p className="text-[15px] leading-7 text-[#58423c] mt-2">
+                      {item.desc}
+                    </p>
                   </div>
                 </div>
-              </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
-              <div className="bg-[#ede7e2] rounded-2xl overflow-hidden shadow-sm flex flex-col border border-[#dfc0b7]/20">
-                <div className="h-64 w-full overflow-hidden relative bg-[#f3ede7]">
-                  <img
-                    className="w-full h-full object-cover"
-                    src={PORTRAIT_CHIDIMA}
-                    alt="Plumbing installation pipe runs before close-up"
-                    loading="lazy"
-                  />
-                  <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full text-[#7b542b] text-[11px] font-semibold tracking-[0.04em] uppercase shadow-sm">
-                    Quality inspection
-                  </div>
-                </div>
-                <div className="p-6 flex-1 flex flex-col justify-between">
-                  <div>
-                    <h3 className="font-['Plus_Jakarta_Sans',sans-serif] text-[18px] leading-7 font-bold tracking-[-0.04em] text-[#1d1b18]">
-                      Engr. Chidinma Eze
-                    </h3>
-                    <p className="text-[11px] font-semibold tracking-[0.08em] uppercase text-[#7b542b] mt-0.5">
-                      Project Engineer &amp; Diaspora Updates
-                    </p>
-                    <p className="font-['Plus_Jakarta_Sans',sans-serif] text-[14px] leading-6 text-[#58423c] mt-3">
-                      Coordinates quality assurance, verifies pipe slopes against building codes, and manages milestone photo and video reports for remote property owners.
-                    </p>
-                  </div>
-                  <div className="mt-4 pt-3 border-t border-[#dfc0b7]/20">
-                    <span className="text-[11px] font-semibold tracking-[0.04em] uppercase text-[#1d1b18]">
-                      COREN Registered Engineer
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
+      {/* Classic 3-Column Team Section */}
+      <section className="w-full py-16 md:py-24 bg-[#f9f2ed] reveal-entry">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-6 md:px-12">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="text-[12px] font-semibold tracking-[0.08em] uppercase text-[#7b542b] block mb-2">
+              Meet the people
+            </span>
+            <h2 className="font-['Fraunces',serif] text-[30px] md:text-[40px] leading-[1.1] tracking-[-0.03em] font-semibold text-[#1d1b18]">
+              Qualified hands on every job
+            </h2>
+            <p className="text-[16px] leading-7 text-[#58423c] mt-3">
+              The plumbers who knock on your door know their craft and take pride in leaving things neat.
+            </p>
           </div>
 
-          {/* Training */}
-          <div className="mt-10 p-6 md:p-8 bg-[#32302d] text-[#f6f0ea] rounded-2xl shadow-xl flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+            {TEAM.map((person) => (
+              <div
+                key={person.name}
+                className="bg-white rounded-2xl overflow-hidden border border-[#dfc0b7]/30 shadow-sm flex flex-col"
+              >
+                <div className="aspect-[4/3] w-full overflow-hidden bg-[#ede7e2]">
+                  <img
+                    className="w-full h-full object-cover"
+                    src={person.img}
+                    alt={person.alt}
+                    loading="lazy"
+                  />
+                </div>
+                <div className="p-6 flex-1 flex flex-col">
+                  <span className="text-[11px] font-semibold tracking-[0.08em] uppercase text-[#a43716]">
+                    {person.tag}
+                  </span>
+                  <h3 className="text-[20px] font-bold text-[#1d1b18] mt-1">
+                    {person.name}
+                  </h3>
+                  <p className="text-[13px] font-semibold text-[#7b542b] mt-0.5">
+                    {person.role}
+                  </p>
+                  <p className="text-[15px] leading-6 text-[#58423c] mt-3 flex-1">
+                    {person.bio}
+                  </p>
+                  <div className="mt-4 pt-3 border-t border-[#dfc0b7]/30">
+                    <span className="text-[12px] font-semibold text-[#1d1b18]">
+                      {person.cred}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Workshop Training */}
+          <div className="mt-12 p-7 md:p-9 bg-[#32302d] text-[#f6f0ea] rounded-2xl shadow-lg flex flex-col lg:flex-row items-center justify-between gap-6">
             <div className="max-w-xl">
               <span className="text-[11px] font-semibold tracking-[0.08em] uppercase text-[#ffb5a0]">
-                Apprentice training
+                Teaching the next generation
               </span>
-              <h3
-                className="font-['Plus_Jakarta_Sans',sans-serif] text-[22px] md:text-[26px] leading-8 md:leading-9 font-bold tracking-[-0.04em] text-white mt-1"
-              >
-                Investing in skilled Nigerian plumbing craftsmen
+              <h3 className="text-[22px] md:text-[26px] leading-snug font-bold text-white mt-1">
+                Training honest Nigerian plumbers
               </h3>
-              <p className="font-['Plus_Jakarta_Sans',sans-serif] text-[15px] leading-6 text-[#e7e1dc] mt-2">
-                We accept vocational technical college graduates for rigorous workshop training in pipe alignment, joint welding, and clean on-site conduct before they work on client properties.
+              <p className="text-[15px] leading-6 text-[#e7e1dc] mt-2">
+                We take in technical college graduates and train them hands-on in our Abeokuta workshop — teaching straight pipework, clean jointing, and respectful manners in people&apos;s homes.
               </p>
             </div>
             <div className="flex flex-col sm:flex-row items-center gap-3 w-full lg:w-auto shrink-0">
               <a
                 href="tel:+2349031386928"
-                className="w-full sm:w-auto text-center px-7 py-3.5 bg-[#a43716] text-white text-[14px] font-semibold tracking-[0.04em] rounded-full hover:bg-[#c54f2c] transition-colors shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ffb5a0] focus-visible:ring-offset-2 focus-visible:ring-offset-[#32302d]"
+                className="w-full sm:w-auto text-center px-7 py-3.5 bg-[#a43716] text-white text-[14px] font-semibold rounded-full hover:bg-[#c54f2c] transition-colors shadow-md"
               >
-                Call our office
+                Call our workshop
               </a>
               <a
                 href="https://wa.me/2349031386928"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto text-center px-7 py-3.5 bg-white/10 text-white text-[14px] font-semibold tracking-[0.04em] rounded-full hover:bg-white/20 transition-colors border border-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#32302d]"
+                className="w-full sm:w-auto text-center px-7 py-3.5 bg-white/10 text-white text-[14px] font-semibold rounded-full hover:bg-white/20 transition-colors border border-white/15"
               >
-                Message on WhatsApp
+                Chat on WhatsApp
               </a>
             </div>
           </div>

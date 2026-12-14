@@ -3,7 +3,7 @@ import { ServiceItem } from '../types';
 export const SERVICES: ServiceItem[] = [
   {
     id: 'plumbing-hydronics',
-    number: '01',
+    number: '1',
     title: 'Plumbing & Mechanical Systems',
     subtitle: 'Water Infrastructure, Pipework & Pressure Systems',
     shortDesc:
@@ -25,7 +25,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'architectural-finishing',
-    number: '02',
+    number: '2',
     title: 'Sanitaryware & Luxury Wet Areas',
     subtitle: 'Bathrooms, Concealed Mixers & Waterproofing',
     shortDesc:
@@ -47,7 +47,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'maintenance-renovation',
-    number: '03',
+    number: '3',
     title: 'Plant Rooms, Diagnostics & Servicing',
     subtitle: 'Booster Stations, Filtration & Preventative Care',
     shortDesc:
@@ -69,7 +69,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'structural-construction',
-    number: '04',
+    number: '4',
     title: 'Construction Support',
     subtitle: 'When the project needs a coordinated building team',
     shortDesc:

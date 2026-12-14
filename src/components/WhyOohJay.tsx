@@ -51,7 +51,7 @@ export const WhyOohJay: React.FC = () => {
         <div ref={cardsRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           <div className="bg-[#F6F5F2] p-7 rounded-2xl border border-[#0F1E2D]/5 flex flex-col gap-4 card-hover">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold tracking-[0.12em] text-[#a43716] uppercase">01 · Precision</span>
+              <span className="text-xs font-semibold tracking-[0.12em] text-[#a43716] uppercase">Tested pipes</span>
             </div>
             <h3 className="font-sans text-lg font-bold tracking-[-0.02em] text-[#0F1E2D]">Pressure-tested work</h3>
             <p className="text-sm text-[#5B6B7A] leading-6">
@@ -61,7 +61,7 @@ export const WhyOohJay: React.FC = () => {
 
           <div className="bg-[#F6F5F2] p-7 rounded-2xl border border-[#0F1E2D]/5 flex flex-col gap-4 card-hover">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold tracking-[0.12em] text-[#a43716] uppercase">02 · Reliability</span>
+              <span className="text-xs font-semibold tracking-[0.12em] text-[#a43716] uppercase">Steady flow</span>
             </div>
             <h3 className="font-sans text-lg font-bold tracking-[-0.02em] text-[#0F1E2D]">Steady pressure &amp; flow</h3>
             <p className="text-sm text-[#5B6B7A] leading-6">
@@ -71,7 +71,7 @@ export const WhyOohJay: React.FC = () => {
 
           <div className="bg-[#F6F5F2] p-7 rounded-2xl border border-[#0F1E2D]/5 flex flex-col gap-4 card-hover">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold tracking-[0.12em] text-[#a43716] uppercase">03 · Materials</span>
+              <span className="text-xs font-semibold tracking-[0.12em] text-[#a43716] uppercase">Real parts</span>
             </div>
             <h3 className="font-sans text-lg font-bold tracking-[-0.02em] text-[#0F1E2D]">Built to last</h3>
             <p className="text-sm text-[#5B6B7A] leading-6">
@@ -81,7 +81,7 @@ export const WhyOohJay: React.FC = () => {
 
           <div className="bg-[#F6F5F2] p-7 rounded-2xl border border-[#0F1E2D]/5 flex flex-col gap-4 card-hover">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold tracking-[0.12em] text-[#a43716] uppercase">04 · Coordination</span>
+              <span className="text-xs font-semibold tracking-[0.12em] text-[#a43716] uppercase">One team</span>
             </div>
             <h3 className="font-sans text-lg font-bold tracking-[-0.02em] text-[#0F1E2D]">One coordinated team</h3>
             <p className="text-sm text-[#5B6B7A] leading-6">

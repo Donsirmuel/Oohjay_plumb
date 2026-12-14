@@ -4,7 +4,7 @@ export interface Project {
   title: string;
   location: string;
   year: string;
-  category: 'Construction' | 'Plumbing & Hydronics' | 'Complete Design-Build';
+  category: string;
   image: string;
   description: string;
   client?: string;

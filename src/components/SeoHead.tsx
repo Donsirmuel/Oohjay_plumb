@@ -10,37 +10,37 @@ const ROUTE_SEO_MAP: Record<string, RouteSeo> = {
   '/': {
     title: 'OOH JAY — Plumbing & Construction',
     description:
-      'Specialized plumbing engineering and building construction in Nigeria. High-pressure water systems, plant rooms, and luxury wet areas in Lagos and Abuja.',
+      'Dependable plumbers and builders in Nigeria. Leak repairs, quiet water pumps, modern bathrooms, and new-build plumbing across Abeokuta, Lagos, and beyond.',
   },
   '/services': {
-    title: 'Services & Capabilities — OOH JAY Plumbing & Construction',
+    title: 'Services — OOH JAY Plumbing & Construction',
     description:
-      'Plumbing engineering capabilities: high-pressure water systems, luxury bathrooms, plant rooms, acoustic pipe insulation, and turnkey building support.',
+      'Leak fixes, strong water pressure, bathroom and kitchen fitting, water heaters, drainage repairs, and support for homeowners abroad.',
   },
   '/work': {
-    title: 'Completed Projects & Gallery — OOH JAY Plumbing & Construction',
+    title: 'Our Work — OOH JAY Plumbing & Construction',
     description:
-      'Completed projects: commercial and residential plumbing installations, plant room overhauls, and luxury wet areas in Lagos, Abeokuta, and nationwide.',
+      'Real photos of bathrooms, clean water pumps, kitchen piping, and new builds we have finished across Abeokuta, Lagos, and Nigeria.',
   },
   '/about': {
     title: 'About Us — OOH JAY Plumbing & Construction',
     description:
-      'Meet OOH JAY: our engineering standards, qualified in-house plumbers and builders, 16-bar pressure testing guarantee, and calm workmanship on every site.',
+      'Meet OOH JAY: qualified plumbers working from Abiola Way, Abeokuta across Lagos and Nigeria with honest quotes and tidy workmanship since 2014.',
   },
   '/pricing': {
-    title: 'Pricing & Scope — OOH JAY Plumbing & Construction',
+    title: 'Pricing — OOH JAY Plumbing & Construction',
     description:
-      'Clear diagnostic fees, itemised material schedules at market cost, and workmanship backing for plumbing repairs, refits, and new installations.',
+      'Clear written quotes before work starts, store receipts for every material bought, and reliable workmanship across Abeokuta, Lagos, and beyond.',
   },
   '/process': {
-    title: 'Our Process — OOH JAY Plumbing & Construction',
+    title: 'How We Work — OOH JAY Plumbing & Construction',
     description:
-      'From site audit and itemised quotation to 16-bar pressure testing and clean handover: how we build and repair water systems across Nigeria.',
+      'From your first WhatsApp message to pressure testing every pipe before tiling and leaving your home clean.',
   },
   '/contact': {
-    title: 'Contact & Inquiries — OOH JAY Plumbing & Construction',
+    title: 'Contact Us — OOH JAY Plumbing & Construction',
     description:
-      'Direct line and WhatsApp hotline (+234 903 138 6928) for urgent leaks, project consultations, and site visits in Abeokuta, Lagos, and nationwide.',
+      'Call or WhatsApp +234 903 138 6928 for urgent leaks, honest quotes, and plumbing visits in Abeokuta, Lagos, and nationwide.',
   },
 };
 
